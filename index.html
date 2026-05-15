@@ -146,38 +146,11 @@
     <section id="future" class="panel">
       <div class="panel-head">
         <h2>Будущее Я</h2>
-        <p>Диалог с версией себя, которая уже прожила этот путь. Ответы формирует AI — тёпло, осознанно, без негативных сценариев.</p>
+        <p>Диалог с версией себя, которая уже прожила этот путь. Ответы рождаются в браузере — тепло, осознанно, без негативных сценариев. Ключи не нужны.</p>
       </div>
       <div class="chat-layout">
         <aside class="chat-aside">
-          <details class="ai-settings" id="ai-settings">
-            <summary>Настройки AI</summary>
-            <form id="ai-config-form" class="ai-config-form">
-              <p class="ai-hint">Ключ хранится только в браузере. Удобно: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>.</p>
-              <div class="form-row">
-                <label for="ai-provider">Провайдер</label>
-                <select id="ai-provider">
-                  <option value="openrouter">OpenRouter</option>
-                  <option value="openai">OpenAI</option>
-                  <option value="custom">Свой URL</option>
-                </select>
-              </div>
-              <div class="form-row" id="ai-custom-url-row" hidden>
-                <label for="ai-custom-url">URL API</label>
-                <input type="url" id="ai-custom-url" placeholder="https://…/v1/chat/completions">
-              </div>
-              <div class="form-row">
-                <label for="ai-model">Модель</label>
-                <input type="text" id="ai-model" placeholder="openai/gpt-4o-mini">
-              </div>
-              <div class="form-row">
-                <label for="ai-key">API-ключ</label>
-                <input type="password" id="ai-key" placeholder="sk-…" autocomplete="off">
-              </div>
-              <button type="submit" class="btn btn--primary btn--small">Сохранить</button>
-              <p id="ai-status" class="ai-status" role="status"></p>
-            </form>
-          </details>
+          <p class="chat-local-badge">✦ Работает офлайн · без регистрации</p>
           <p class="chat-aside-title">Твоя линия времени</p>
           <label for="future-years">Через сколько лет?</label>
           <input type="range" id="future-years" min="1" max="10" value="3">
@@ -229,7 +202,7 @@
     <p>Manifest — Создай мечту · MIT License · данные только в вашем браузере</p>
   </footer>
 
-  <script src="js/ai.js"></script>
+  <script src="js/future-self.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -352,17 +352,13 @@ function renderChat(extraNodes = []) {
   const messages = getChat();
   box.innerHTML = "";
   const years = getFutureYears();
-  const aiOn = window.ManifestAI?.isAiConfigured?.();
 
   if (messages.length === 0) {
     const welcome = document.createElement("div");
     welcome.className = "msg msg--future";
-    const aiNote = aiOn
-      ? " Настройки AI подключены — отвечу живым голосом из будущего."
-      : " Открой «Настройки AI» слева и введи ключ OpenRouter или OpenAI.";
     welcome.innerHTML = `
       <span class="msg-sender">Будущее Я · +${years} ${pluralYears(years)}</span>
-      Привет. Я — ты, который уже прошёл этот путь. Спроси о страхах, выборе или том, что важно сделать сегодня.${escapeHtml(aiNote)}
+      Привет. Я — ты, который уже прошёл этот путь. Спроси о страхах, выборе или том, что важно сделать сегодня. Отвечу здесь, в твоём браузере — тепло и без лишних тревог.
     `;
     box.appendChild(welcome);
   } else {
@@ -391,148 +387,20 @@ function pluralYears(n) {
   return "лет";
 }
 
-function futureSelfReply(userText, years) {
-  const t = userText.toLowerCase();
-
-  const patterns = [
-    {
-      test: /страх|боюсь|страшно|не справ/,
-      reply: `Я помню этот страх — он был сигналом, что тебе не всё равно. Через ${years} ${pluralYears(years)} ты увидишь: смелость — не отсутствие страха, а шаг вместе с ним. Сделай сегодня самое маленькое действие. Этого достаточно.`,
-    },
-    {
-      test: /путь|верн|правильн|куда|направлен/,
-      reply: `Верный путь ощущается тихим согласием внутри, а не идеальной картинкой. Если ты читаешь это — ты уже на траектории. Спроси себя: «Что я сделаю сегодня из любви к мечте, а не из страха опоздать?»`,
-    },
-    {
-      test: /сегодня|сейчас|важн|делать/,
-      reply: `Сегодня важно одно: быть честным(ой) с собой и сделать один шаг. Не десять. Одно письмо, один звонок, одна запись в дневнике. Я благодарю тебя за каждый такой день — они сложились в мою жизнь.`,
-    },
-    {
-      test: /благодар|спасиб/,
-      reply: `Поблагодари себя за то, что не сдался(ась). За вопросы. За мечты. Благодарность — мост между нами. Я уже живу по ту сторону благодарности, которую ты сеешь сейчас.`,
-    },
-    {
-      test: /любов|отношен|партн/,
-      reply: `Любовь начинается с отношения к себе. Через ${years} ${pluralYears(years)} ты знаешь: то, что ты ищешь снаружи, ты культивируешь внутри. Будь тем человеком, которого хочешь встретить.`,
-    },
-    {
-      test: /деньг|изобил|финанс|богат/,
-      reply: `Изобилие — это поток, не копилка. Я научился(ась) благодарить за то, что есть, и действовать из изобилия, а не из нехватки. Запиши одно желание о достатке — в настоящем времени.`,
-    },
-    {
-      test: /здоров|тело|энерг/,
-      reply: `Тело — храм намерения. Позаботься о сне, воде и движении сегодня — это язык, на котором подсознание слышит «я важен(на)». Я здоров(а) благодаря маленьким ежедневным «да» себе.`,
-    },
-    {
-      test: /когда|скоро|время|ждать/,
-      reply: `Время — союзник, когда ты в движении. Не жди идеального момента. Через ${years} ${pluralYears(years)} ты поймёшь: «потом» было всегда «сейчас», только в другой форме.`,
-    },
-    {
-      test: /мечт|желан|хочу|материал/,
-      reply: `Твои желания уже существуют в поле возможного. Я — доказательство. Пиши их как свершившиеся факты, визуализируй, дыши — и отпускай цепляние за «как». Вселенная знает путь лучше.`,
-    },
-  ];
-
-  for (const p of patterns) {
-    if (p.test.test(t)) return p.reply;
-  }
-
-  const generic = [
-    `Я слышу тебя. Из будущего скажу: этот вопрос важен, потому что ты задал(а) его. Доверься первому импульсу любви к себе — он редко ошибается.`,
-    `Ты уже ближе, чем думаешь. Сохрани ясность: одно желание, одно действие, один вдох. Так мы с тобой встретились через ${years} ${pluralYears(years)}.`,
-    `Перечитай свой дневник желаний. Там есть ответ. Я помню: в момент сомнений именно записанные мечты возвращали меня к себе.`,
-  ];
-  let hash = 0;
-  for (let i = 0; i < t.length; i++) hash += t.charCodeAt(i);
-  return generic[hash % generic.length];
-}
-
 async function resolveFutureReply(userText, years, history) {
-  if (window.ManifestAI?.isAiConfigured?.()) {
-    try {
-      return await window.ManifestAI.askFutureSelf({
-        userMessage: userText,
-        years,
-        history: history.map((m) => ({ role: m.role, text: m.text })),
-        wishesSummary: getWishesSummary(),
-        energy: getTodayEnergy(),
-      });
-    } catch (err) {
-      console.warn("AI fallback:", err);
-      if (err.message === "NO_API_KEY" || err.message === "INVALID_KEY") {
-        setAiStatus("Проверьте API-ключ в настройках.", "err");
-      }
-    }
+  if (!window.FutureSelf?.generateReply) {
+    return "Я с тобой. Перезагрузи страницу — и мы продолжим разговор.";
   }
-  return futureSelfReply(userText, years);
-}
-
-function initAiSettings() {
-  const form = document.getElementById("ai-config-form");
-  const providerEl = document.getElementById("ai-provider");
-  const customRow = document.getElementById("ai-custom-url-row");
-  const customUrl = document.getElementById("ai-custom-url");
-  const modelEl = document.getElementById("ai-model");
-  const keyEl = document.getElementById("ai-key");
-  if (!form || !window.ManifestAI) return;
-
-  const cfg = window.ManifestAI.loadAiConfig();
-  providerEl.value = cfg.provider || "openrouter";
-  customUrl.value = cfg.customBaseUrl || "";
-  modelEl.value = cfg.model || "";
-  keyEl.value = cfg.apiKey || "";
-
-  const toggleCustom = () => {
-    customRow.hidden = providerEl.value !== "custom";
-    if (providerEl.value !== "custom") {
-      const p = window.ManifestAI.getProviderConfig(providerEl.value);
-      if (!modelEl.value || modelEl.dataset.auto === "1") {
-        modelEl.placeholder = p.defaultModel;
-      }
-    }
-  };
-  toggleCustom();
-  updateAiStatusFromConfig();
-
-  providerEl.addEventListener("change", () => {
-    toggleCustom();
-    const p = window.ManifestAI.getProviderConfig(providerEl.value);
-    modelEl.placeholder = p.defaultModel;
-    modelEl.dataset.auto = "1";
+  return window.FutureSelf.generateReply({
+    userMessage: userText,
+    years,
+    history,
+    wishes: getWishes(),
+    energy: getTodayEnergy(),
   });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    window.ManifestAI.saveAiConfig({
-      provider: providerEl.value,
-      apiKey: keyEl.value.trim(),
-      model: modelEl.value.trim(),
-      customBaseUrl: customUrl.value.trim(),
-    });
-    modelEl.dataset.auto = "0";
-    setAiStatus("Сохранено. Можно писать в чат.", "ok");
-    updateAiStatusFromConfig();
-    renderChat();
-  });
-}
-
-function setAiStatus(text, kind = "") {
-  const el = document.getElementById("ai-status");
-  if (!el) return;
-  el.textContent = text;
-  el.className = "ai-status" + (kind ? ` ai-status--${kind}` : "");
-}
-
-function updateAiStatusFromConfig() {
-  if (window.ManifestAI?.isAiConfigured?.()) {
-    setAiStatus("AI подключён", "ok");
-  } else {
-    setAiStatus("Введите ключ для живых ответов", "warn");
-  }
 }
 
 function initChat() {
-  initAiSettings();
 
   const yearsInput = document.getElementById("future-years");
   const yearsOut = document.getElementById("future-years-out");
@@ -585,7 +453,7 @@ function initChat() {
     const history = messages.filter((m) => m.role === "user" || m.role === "future");
     const reply = await resolveFutureReply(text, years, history.slice(0, -1));
 
-    messages.push({ role: "future", text: reply, at: Date.now(), ai: window.ManifestAI?.isAiConfigured?.() });
+    messages.push({ role: "future", text: reply, at: Date.now() });
     saveChat(messages);
 
     chatBusy = false;

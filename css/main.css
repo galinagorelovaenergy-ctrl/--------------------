@@ -822,6 +822,18 @@ textarea {
   padding: 1.5rem;
 }
 
+.chat-local-badge {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--teal-dim);
+  background: rgba(94, 184, 176, 0.08);
+  text-align: center;
+}
+
 .chat-aside-title {
   font-family: var(--font-display);
   font-size: 1.1rem;

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manifest — осознанная материализация желаний и диалог с версией себя из будущего">
+  <title>Manifest — Создай мечту</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#" class="logo" data-nav="hero">
+      <span class="logo-mark">✦</span>
+      <span class="logo-text">Manifest</span>
+    </a>
+    <nav class="main-nav" aria-label="Разделы">
+      <button type="button" class="nav-link" data-nav="wishes">Желания</button>
+      <button type="button" class="nav-link" data-nav="state">Состояние</button>
+      <button type="button" class="nav-link" data-nav="future">Будущее Я</button>
+      <button type="button" class="nav-link" data-nav="viz">Визуализация</button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-neon" id="theme-toggle" aria-label="Переключить фон: тёмный или небесный" title="Тёмный / небесный фон">
+        <span class="theme-neon__glow" aria-hidden="true"></span>
+        <span class="theme-neon__ring" aria-hidden="true"></span>
+        <span class="theme-neon__core" aria-hidden="true"></span>
+        <span class="theme-neon__label">небо</span>
+      </button>
+      <button type="button" class="menu-toggle" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="panel panel--hero is-active">
+      <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">Пространство материализации</p>
+        <h1 class="hero-title reveal">Создай мечту.<br><em>Уже случилось.</em></h1>
+        <p class="hero-lead reveal">
+          Записывай желания, настраивай состояние дня, дыши с намерением
+          и говори с той версией себя, которая уже живёт в желаемом будущем.
+        </p>
+        <div class="hero-actions reveal">
+          <button type="button" class="btn btn--primary" data-nav="wishes">Начать материализацию</button>
+          <button type="button" class="btn btn--ghost" data-nav="future">Спросить будущее Я</button>
+        </div>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num" id="stat-wishes">0</span>
+          <span class="stat-label">желаний в поле</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-streak">—</span>
+          <span class="stat-label">дней практики</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes -->
+    <section id="wishes" class="panel">
+      <div class="panel-head">
+        <h2>Дневник желаний</h2>
+        <p>Формулируй так, будто это уже реальность. Сохраняется локально на вашем устройстве.</p>
+      </div>
+      <form id="wish-form" class="wish-form">
+        <div class="form-row">
+          <label for="wish-text">Желание</label>
+          <textarea id="wish-text" rows="3" placeholder="Я благодарен(на) за то, что…" required></textarea>
+        </div>
+        <div class="form-row form-row--split">
+          <div>
+            <label for="wish-category">Категория</label>
+            <select id="wish-category">
+              <option value="abundance">Изобилие</option>
+              <option value="love">Любовь</option>
+              <option value="health">Здоровье</option>
+              <option value="career">Реализация</option>
+              <option value="inner">Внутренний мир</option>
+              <option value="freedom">Свобода</option>
+            </select>
+          </div>
+          <div>
+            <label for="wish-date">Целевая дата</label>
+            <input type="date" id="wish-date">
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary">Закрепить в поле</button>
+      </form>
+      <div class="filter-bar">
+        <button type="button" class="chip is-active" data-filter="all">Все</button>
+        <button type="button" class="chip" data-filter="abundance">Изобилие</button>
+        <button type="button" class="chip" data-filter="love">Любовь</button>
+        <button type="button" class="chip" data-filter="health">Здоровье</button>
+        <button type="button" class="chip" data-filter="career">Реализация</button>
+        <button type="button" class="chip" data-filter="inner">Внутренний мир</button>
+        <button type="button" class="chip" data-filter="freedom">Свобода</button>
+      </div>
+      <ul id="wish-list" class="wish-list" aria-live="polite"></ul>
+      <p id="wish-empty" class="empty-state">Пока пусто. Первое желание — семя всего поля.</p>
+    </section>
+
+    <!-- Day state -->
+    <section id="state" class="panel">
+      <div class="panel-head">
+        <h2>Состояние дня</h2>
+        <p>Выбери уровень энергии — практика подстроится под тебя.</p>
+      </div>
+      <div class="energy-picker" role="radiogroup" aria-label="Уровень энергии">
+        <button type="button" class="energy-card" data-energy="low" aria-pressed="false">
+          <span class="energy-icon">☽</span>
+          <span class="energy-name">Тихая</span>
+          <span class="energy-desc">Мягко, без давления</span>
+        </button>
+        <button type="button" class="energy-card" data-energy="medium" aria-pressed="false">
+          <span class="energy-icon">◎</span>
+          <span class="energy-name">Ровная</span>
+          <span class="energy-desc">Стабильный фокус</span>
+        </button>
+        <button type="button" class="energy-card" data-energy="high" aria-pressed="false">
+          <span class="energy-icon">☀</span>
+          <span class="energy-name">Яркая</span>
+          <span class="energy-desc">Смелые шаги</span>
+        </button>
+      </div>
+      <article id="state-hint" class="state-hint">
+        <p class="state-hint-label">Подсказка дня</p>
+        <p id="state-hint-text" class="state-hint-text">Выбери состояние, чтобы получить персональную практику.</p>
+      </article>
+      <div class="ritual-block">
+        <h3>Микро-ритуал</h3>
+        <ol id="ritual-steps" class="ritual-steps"></ol>
+      </div>
+    </section>
+
+    <!-- Future self chat -->
+    <section id="future" class="panel">
+      <div class="panel-head">
+        <h2>Будущее Я</h2>
+        <p>Диалог с версией себя, которая уже прожила этот путь. Ответы формирует AI — тёпло, осознанно, без негативных сценариев.</p>
+      </div>
+      <div class="chat-layout">
+        <aside class="chat-aside">
+          <details class="ai-settings" id="ai-settings">
+            <summary>Настройки AI</summary>
+            <form id="ai-config-form" class="ai-config-form">
+              <p class="ai-hint">Ключ хранится только в браузере. Удобно: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>.</p>
+              <div class="form-row">
+                <label for="ai-provider">Провайдер</label>
+                <select id="ai-provider">
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="custom">Свой URL</option>
+                </select>
+              </div>
+              <div class="form-row" id="ai-custom-url-row" hidden>
+                <label for="ai-custom-url">URL API</label>
+                <input type="url" id="ai-custom-url" placeholder="https://…/v1/chat/completions">
+              </div>
+              <div class="form-row">
+                <label for="ai-model">Модель</label>
+                <input type="text" id="ai-model" placeholder="openai/gpt-4o-mini">
+              </div>
+              <div class="form-row">
+                <label for="ai-key">API-ключ</label>
+                <input type="password" id="ai-key" placeholder="sk-…" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn--primary btn--small">Сохранить</button>
+              <p id="ai-status" class="ai-status" role="status"></p>
+            </form>
+          </details>
+          <p class="chat-aside-title">Твоя линия времени</p>
+          <label for="future-years">Через сколько лет?</label>
+          <input type="range" id="future-years" min="1" max="10" value="3">
+          <output id="future-years-out" for="future-years">3 года</output>
+          <p id="future-persona" class="future-persona"></p>
+          <div class="prompt-suggestions">
+            <p>Быстрые вопросы:</p>
+            <button type="button" class="suggestion" data-prompt="Что мне важно сделать сегодня?">Что важно сегодня?</button>
+            <button type="button" class="suggestion" data-prompt="Я боюсь не справиться. Что скажешь?">Страх не справиться</button>
+            <button type="button" class="suggestion" data-prompt="Как понять, что я на верном пути?">Верный ли путь?</button>
+            <button type="button" class="suggestion" data-prompt="За что поблагодарить себя прямо сейчас?">Благодарность</button>
+          </div>
+          <button type="button" id="clear-chat" class="btn btn--ghost btn--small">Очистить диалог</button>
+        </aside>
+        <div class="chat-main">
+          <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input" class="visually-hidden">Сообщение</label>
+            <input type="text" id="chat-input" placeholder="Спроси будущую версию себя…" autocomplete="off" required>
+            <button type="submit" class="btn btn--primary" aria-label="Отправить">→</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualization -->
+    <section id="viz" class="panel">
+      <div class="panel-head">
+        <h2>Визуализация</h2>
+        <p>Дыхание и аффирмация — якорь для тела и подсознания.</p>
+      </div>
+      <div class="viz-stage">
+        <div class="breath-ring" id="breath-ring" aria-hidden="true">
+          <div class="breath-circle" id="breath-circle"></div>
+          <span class="breath-label" id="breath-label">Готов</span>
+        </div>
+        <p id="affirmation" class="affirmation">Я принимаю желаемое с благодарностью и спокойствием.</p>
+        <div class="viz-controls">
+          <button type="button" id="breath-start" class="btn btn--primary">Начать дыхание</button>
+          <button type="button" id="breath-stop" class="btn btn--ghost" hidden>Остановить</button>
+          <button type="button" id="new-affirmation" class="btn btn--ghost">Новая аффирмация</button>
+        </div>
+        <p class="viz-note">4 сек вдох · 4 сек задержка · 6 сек выдох</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Manifest — Создай мечту · MIT License · данные только в вашем браузере</p>
+  </footer>
+
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
